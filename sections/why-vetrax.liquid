@@ -1,0 +1,87 @@
+<section class="vetrax-section vetrax-why-vetrax" aria-label="Why Vetrax">
+  <div class="vetrax-section-header">
+    <span class="vetrax-eyebrow">Why Vetrax</span>
+    <h2 class="vetrax-section-title">Designed for serious training and everyday confidence</h2>
+  </div>
+  <div class="vetrax-benefit-grid">
+    {% for block in section.blocks %}
+      <article class="vetrax-benefit-card">
+        <div class="vetrax-benefit-icon">{{ block.settings.icon }}</div>
+        <h3>{{ block.settings.title }}</h3>
+        <p>{{ block.settings.text }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why Vetrax",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon label",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel",
+          "default": "Premium Fit"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Tekst",
+          "default": "A tailored fit that supports movement and feels premium from first wear."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why Vetrax",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "01",
+            "title": "Premium Fit",
+            "text": "A tailored fit that supports movement and feels premium from first wear."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "02",
+            "title": "Performance Fabric",
+            "text": "High-performance stretch fabric that keeps its shape and moves with you."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "03",
+            "title": "Confidence",
+            "text": "Designed to help you feel strong, capable and ready for every session."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "04",
+            "title": "Everyday Comfort",
+            "text": "A lightweight, breathable feel for training and street-ready performance."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

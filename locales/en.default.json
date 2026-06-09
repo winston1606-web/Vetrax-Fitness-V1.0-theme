@@ -1,0 +1,23 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content"
+    },
+    "search": "Search",
+    "menu": "Menu",
+    "cart": "Cart"
+  },
+  "sections": {
+    "announcement_bar": {
+      "heading": "Announcement"
+    },
+    "footer": {
+      "title": "Vetrax Fitness"
+    }
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sale": "Sale",
+    "out_of_stock": "Out of stock"
+  }
+}

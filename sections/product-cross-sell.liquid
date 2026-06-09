@@ -1,0 +1,43 @@
+<section class="vetrax-section vetrax-product-cross-sell" aria-label="Cross sell">
+  <div class="vetrax-section-header">
+    <span class="vetrax-eyebrow">Maak je fit compleet</span>
+    <h2 class="vetrax-section-title">Complete je training gear</h2>
+  </div>
+  {% if section.settings.collection != blank and collections[section.settings.collection] != nil %}
+    <div class="vetrax-product-grid">
+      {% assign cross_products = collections[section.settings.collection].products | slice: 0, section.settings.limit %}
+      {% for product in cross_products %}
+        {% include 'vetrax-product-card' with product %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="vetrax-empty-state">Selecteer een collectie om relevante producten te tonen.</p>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Product cross sell",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collectie voor cross-sell",
+      "default": "frontpage"
+    },
+    {
+      "type": "number",
+      "id": "limit",
+      "label": "Aantal producten",
+      "default": 4,
+      "min": 2,
+      "max": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cross sell"
+    }
+  ]
+}
+{% endschema %}

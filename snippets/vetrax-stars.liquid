@@ -1,0 +1,7 @@
+{% assign rating_value = rating | default: 5 %}
+<div class="vetrax-stars" aria-label="Rating {{ rating_value }} van 5 sterren">
+  {% for star in (1..5) %}
+    <span class="vetrax-star{% if star <= rating_value %} is-active{% endif %}" aria-hidden="true">★</span>
+  {% endfor %}
+  <span class="vetrax-stars__label">{{ rating_value }} / 5</span>
+</div>

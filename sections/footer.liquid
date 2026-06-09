@@ -1,0 +1,56 @@
+<footer class="vetrax-footer" aria-label="Footer">
+  <div class="vetrax-footer-grid">
+    <div>
+      <h2 class="vetrax-footer-title">Vetrax Fitness</h2>
+      <p>{{ settings.footer_brand_copy }}</p>
+    </div>
+    <div>
+      <h3>Shop</h3>
+      <ul class="vetrax-footer-links">
+        <li><a href="/collections/men">Heren</a></li>
+        <li><a href="/collections/women">Dames</a></li>
+        <li><a href="/collections/new-arrivals">Nieuwe Drops</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Support</h3>
+      <ul class="vetrax-footer-links">
+        <li><a href="/policies/shipping-policy">Verzending</a></li>
+        <li><a href="/policies/refund-policy">Retouren</a></li>
+        <li><a href="/pages/contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Volg ons</h3>
+      <ul class="vetrax-footer-social">
+        {% if settings.social_instagram != blank %}<li><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+        {% if settings.social_facebook != blank %}<li><a href="{{ settings.social_facebook }}" target="_blank" rel="noopener">Facebook</a></li>{% endif %}
+        {% if settings.social_tiktok != blank %}<li><a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">TikTok</a></li>{% endif %}
+        {% if settings.social_youtube != blank %}<li><a href="{{ settings.social_youtube }}" target="_blank" rel="noopener">YouTube</a></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="vetrax-footer-meta">
+    <span>© {{ 'now' | date: '%Y' }} Vetrax Fitness</span>
+    <span>30 dagen retourneren · Veilig betalen · Premium service</span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "footer_brand_copy",
+      "label": "Footer merktekst",
+      "default": "Vetrax Fitness staat voor discipline, progressie en kwaliteit. Premium gear voor elke training."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer"
+    }
+  ]
+}
+{% endschema %}

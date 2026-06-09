@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "header": {
+      "type": "header"
+    },
+    "product-main": {
+      "type": "product-main"
+    },
+    "product-sticky-add-to-cart": {
+      "type": "product-sticky-add-to-cart"
+    },
+    "product-accordions": {
+      "type": "product-accordions"
+    },
+    "product-cross-sell": {
+      "type": "product-cross-sell"
+    },
+    "product-reviews": {
+      "type": "product-reviews"
+    },
+    "product-brand-story": {
+      "type": "product-brand-story"
+    },
+    "footer": {
+      "type": "footer"
+    }
+  },
+  "order": [
+    "header",
+    "product-main",
+    "product-sticky-add-to-cart",
+    "product-accordions",
+    "product-cross-sell",
+    "product-reviews",
+    "product-brand-story",
+    "footer"
+  ]
+}

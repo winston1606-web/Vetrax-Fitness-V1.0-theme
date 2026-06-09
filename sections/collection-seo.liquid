@@ -1,0 +1,28 @@
+<section class="vetrax-section vetrax-collection-seo" aria-label="Collection SEO text">
+  <div class="vetrax-collection-seo-copy">
+    <h2 class="vetrax-section-title">Waarom deze collectie</h2>
+    <p>{{ section.settings.seo_text }}</p>
+    {% if collection.description != blank %}
+      <div class="vetrax-collection-description">{{ collection.description }}</div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection SEO text",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "seo_text",
+      "label": "SEO tekst",
+      "default": "Deze collectie is samengesteld voor een strakke trainingservaring met premium pasvorm, duurzame materialen en back-to-back stijl."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection SEO"
+    }
+  ]
+}
+{% endschema %}

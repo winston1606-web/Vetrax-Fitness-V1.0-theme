@@ -1,0 +1,29 @@
+<section class="vetrax-section vetrax-collection-products" aria-label="Collection products">
+  {% if collection.products_count > 0 %}
+    <div class="vetrax-product-grid">
+      {% paginate collection.products by 12 %}
+        {% for product in paginate.items %}
+          {% include 'vetrax-product-card' with product %}
+        {% endfor %}
+      {% endpaginate %}
+    </div>
+  {% else %}
+    <div class="vetrax-empty-state vetrax-empty-state--collection">
+      <h2>Geen producten gevonden</h2>
+      <p>Deze collectie bevat momenteel geen items. Bekijk onze bestsellers of ga terug naar de homepage voor premium trainingsgear.</p>
+      <a href="/collections/all" class="vetrax-button vetrax-button--secondary">Bekijk bestsellers</a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Collection products",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Collection products"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+<section class="vetrax-section vetrax-cart" aria-label="Cart">
+  <div class="vetrax-cart-layout">
+    <div class="vetrax-cart-header">
+      <span class="vetrax-eyebrow">Winkelwagen</span>
+      <h1 class="vetrax-section-title">Je geselecteerde items</h1>
+    </div>
+    {% if cart.item_count > 0 %}
+      <div class="vetrax-cart-items">
+        <form action="/cart" method="post">
+          <table class="vetrax-cart-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Aantal</th>
+                <th>Prijs</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in cart.items %}
+                <tr>
+                  <td>
+                    <a href="{{ item.url }}" class="vetrax-cart-item-link">{{ item.product.title }}</a>
+                    <p class="vetrax-cart-item-meta">{{ item.variant.title }}</p>
+                  </td>
+                  <td>
+                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" class="vetrax-cart-quantity">
+                    <input type="hidden" name="id[]" value="{{ item.key }}">
+                  </td>
+                  <td>{{ item.final_line_price | money }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <button type="submit" class="vetrax-button vetrax-button--secondary">Update winkelwagen</button>
+        </form>
+      </div>
+      <div class="vetrax-cart-summary">
+        <div class="vetrax-cart-summary__row"><span>Subtotaal</span><span>{{ cart.total_price | money }}</span></div>
+        <a href="/checkout" class="vetrax-button vetrax-button--primary">Afrekenen</a>
+      </div>
+    {% else %}
+      <div class="vetrax-empty-state">
+        <h2>Je winkelwagen is leeg</h2>
+        <p>Voeg premium training gear toe en start je volgende sessie met kwaliteit.</p>
+        <a href="/collections/all" class="vetrax-button vetrax-button--secondary">Bekijk bestsellers</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Cart"
+    }
+  ]
+}
+{% endschema %}

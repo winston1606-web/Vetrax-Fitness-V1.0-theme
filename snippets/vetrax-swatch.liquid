@@ -1,0 +1,13 @@
+{% assign swatch_option = blank %}
+{% for option in product.options_with_values %}
+  {% if option.name contains 'Color' or option.name contains 'Kleur' or option.name contains 'Shade' %}
+    {% assign swatch_option = option %}
+  {% endif %}
+{% endfor %}
+{% if swatch_option != blank %}
+  <div class="vetrax-swatch-list" aria-label="Kleuropties">
+    {% for value in swatch_option.values | uniq %}
+      <span class="vetrax-swatch" title="{{ value }}">{{ value }}</span>
+    {% endfor %}
+  </div>
+{% endif %}

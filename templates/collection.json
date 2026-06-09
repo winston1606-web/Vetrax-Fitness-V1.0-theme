@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "header": {
+      "type": "header"
+    },
+    "collection-hero": {
+      "type": "collection-hero"
+    },
+    "collection-filters": {
+      "type": "collection-filters"
+    },
+    "collection-products": {
+      "type": "collection-products"
+    },
+    "collection-seo": {
+      "type": "collection-seo"
+    },
+    "footer": {
+      "type": "footer"
+    }
+  },
+  "order": [
+    "header",
+    "collection-hero",
+    "collection-filters",
+    "collection-products",
+    "collection-seo",
+    "footer"
+  ]
+}

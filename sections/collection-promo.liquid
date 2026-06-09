@@ -1,0 +1,96 @@
+<section class="vetrax-section vetrax-collection-promo" aria-label="Collection highlights">
+  <div class="vetrax-section-header">
+    <span class="vetrax-eyebrow">Explore</span>
+    <h2 class="vetrax-section-title">Focus collections</h2>
+  </div>
+  <div class="vetrax-collection-promo-grid">
+    {% for block in section.blocks %}
+      <article class="vetrax-collection-card">
+        {% if block.settings.image %}
+          {{ block.settings.image | image_url: width: 1200 | img_tag: block.settings.image_alt, loading: 'lazy', class: 'vetrax-collection-card__image' }}
+        {% endif %}
+        <div class="vetrax-collection-card__overlay"></div>
+        <div class="vetrax-collection-card__content">
+          <p class="vetrax-collection-card__label">{{ block.settings.label }}</p>
+          <h3 class="vetrax-collection-card__title">{{ block.settings.title }}</h3>
+          <a href="{{ block.settings.link }}" class="vetrax-collection-card__link">Bekijk collectie</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection promo",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collectie kaart",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Afbeelding"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt tekst",
+          "default": "Collection image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Kleine label",
+          "default": "Limited Drop"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel",
+          "default": "Nieuwste fit"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collectie link",
+          "default": "/collections/all"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection promo",
+      "blocks": [
+        {
+          "type": "collection_card",
+          "settings": {
+            "label": "Heren",
+            "title": "Train harder",
+            "link": "/collections/men"
+          }
+        },
+        {
+          "type": "collection_card",
+          "settings": {
+            "label": "Dames",
+            "title": "Performance essentials",
+            "link": "/collections/women"
+          }
+        },
+        {
+          "type": "collection_card",
+          "settings": {
+            "label": "Nieuwe Drop",
+            "title": "Limited Drop Live",
+            "link": "/collections/new-arrivals"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

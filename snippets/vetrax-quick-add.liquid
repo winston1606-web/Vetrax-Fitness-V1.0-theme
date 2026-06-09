@@ -1,0 +1,5 @@
+{% assign first_variant = product.selected_or_first_available_variant %}
+<form class="vetrax-quick-add-form" action="/cart/add" method="post" data-quick-add="{{ product.handle }}">
+  <input type="hidden" name="id" value="{{ first_variant.id }}">
+  <button type="submit" class="vetrax-button vetrax-button--tertiary" {% unless product.available %}disabled{% endunless %}>Quick add</button>
+</form>

@@ -1,0 +1,39 @@
+<section class="vetrax-section vetrax-community" aria-label="Community story">
+  <div class="vetrax-community-grid">
+    <div class="vetrax-community-copy">
+      <span class="vetrax-eyebrow">The movement</span>
+      <h2 class="vetrax-section-title">Vetrax is for those who break the next barrier</h2>
+      <p>Discipline, progress and confidence are the foundation of every step. Vetrax creates premium gear for athletes who want to feel strong, stay sharp and belong to a community that values performance.</p>
+      <p>We build technical activewear that looks clean, feels premium and performs under pressure. This is more than gymwear. This is the kit that helps you conquer every limit.</p>
+    </div>
+    <div class="vetrax-community-image">
+      {% if section.settings.community_image %}
+        {{ section.settings.community_image | image_url: width: 1200 | img_tag: section.settings.community_image_alt, loading: 'lazy' }}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Community section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "community_image",
+      "label": "Community afbeelding"
+    },
+    {
+      "type": "text",
+      "id": "community_image_alt",
+      "label": "Alt tekst",
+      "default": "Vetrax training community"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Community"
+    }
+  ]
+}
+{% endschema %}

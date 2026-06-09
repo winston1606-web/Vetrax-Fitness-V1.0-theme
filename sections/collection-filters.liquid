@@ -1,0 +1,40 @@
+<section class="vetrax-section vetrax-collection-filters" aria-label="Collection filters">
+  <div class="vetrax-filters-top">
+    <div class="vetrax-filter-meta">
+      <span class="vetrax-eyebrow">Filter</span>
+      <p>{{ collection.products_count }} producten</p>
+    </div>
+    <form method="get" class="vetrax-sort-form">
+      <label for="vetrax-sort-by">Sorteren</label>
+      <select id="vetrax-sort-by" name="sort_by" onchange="this.form.submit()">
+        <option value="manual" {% if collection.sort_by == 'manual' or collection.sort_by == blank %}selected{% endif %}>Aanbevolen</option>
+        <option value="price-ascending" {% if collection.sort_by == 'price-ascending' %}selected{% endif %}>Prijs laag naar hoog</option>
+        <option value="price-descending" {% if collection.sort_by == 'price-descending' %}selected{% endif %}>Prijs hoog naar laag</option>
+        <option value="created-descending" {% if collection.sort_by == 'created-descending' %}selected{% endif %}>Nieuwste eerst</option>
+        <option value="best-selling" {% if collection.sort_by == 'best-selling' %}selected{% endif %}>Meest populair</option>
+      </select>
+    </form>
+  </div>
+  {% if collection.all_tags.size > 0 %}
+    <div class="vetrax-filter-tags">
+      <span class="vetrax-filter-label">Filter op tags:</span>
+      <div class="vetrax-filter-tag-list">
+        {% for tag in collection.all_tags %}
+          <a href="{{ collection.url }}?constraint={{ tag | url_escape }}" class="vetrax-filter-tag{% if collection.tags contains tag %} is-active{% endif %}">{{ tag }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Collection filters",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Collection filters"
+    }
+  ]
+}
+{% endschema %}

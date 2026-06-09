@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "header": {
+      "type": "header"
+    },
+    "announcement-bar": {
+      "type": "announcement-bar"
+    },
+    "hero": {
+      "type": "hero"
+    },
+    "collection-promo": {
+      "type": "collection-promo"
+    },
+    "bestseller-grid": {
+      "type": "bestseller-grid"
+    },
+    "why-vetrax": {
+      "type": "why-vetrax"
+    },
+    "community": {
+      "type": "community"
+    },
+    "testimonials": {
+      "type": "testimonials"
+    },
+    "trust-bar": {
+      "type": "trust-bar"
+    },
+    "newsletter": {
+      "type": "newsletter"
+    },
+    "footer": {
+      "type": "footer"
+    }
+  },
+  "order": [
+    "header",
+    "announcement-bar",
+    "hero",
+    "collection-promo",
+    "bestseller-grid",
+    "why-vetrax",
+    "community",
+    "testimonials",
+    "trust-bar",
+    "newsletter",
+    "footer"
+  ]
+}

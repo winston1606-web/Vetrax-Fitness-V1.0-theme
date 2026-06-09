@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_background }}">
+    <title>{% if page_title %}{{ page_title }} · {% endif %}{{ shop.name }}</title>
+    {{ content_for_header }}
+    {{ 'vetrax-theme.css' | asset_url | stylesheet_tag }}
+    <style>
+      :root {
+        --vetrax-background: {{ settings.color_background }};
+        --vetrax-surface: {{ settings.color_surface }};
+        --vetrax-text: {{ settings.color_text }};
+        --vetrax-muted: {{ settings.color_muted }};
+        --vetrax-accent: {{ settings.color_accent }};
+        --vetrax-border: {{ settings.color_border }};
+      }
+    </style>
+    {{ 'vetrax-theme.js' | asset_url | script_tag }}
+  </head>
+  <body class="vetrax-theme">
+    {{ content_for_layout }}
+    {{ content_for_footer }}
+  </body>
+</html>

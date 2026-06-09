@@ -1,0 +1,89 @@
+<section class="vetrax-section vetrax-product-main" aria-label="Product detail">
+  <div class="vetrax-product-layout">
+    <div class="vetrax-product-gallery" data-product-gallery>
+      {% if product.images.size > 0 %}
+        <div class="vetrax-product-gallery__main">
+          <img id="vetrax-gallery-main" src="{{ product.featured_image | image_url: width: 1600 }}" alt="{{ product.featured_image.alt | escape }}" loading="eager" class="vetrax-product-image">
+        </div>
+        <div class="vetrax-product-gallery__thumbs">
+          {% for image in product.images %}
+            <button type="button" class="vetrax-thumb-button{% if forloop.first %} is-active{% endif %}" data-gallery-image="{{ image | image_url: width: 1600 }}" aria-label="Bekijk afbeelding {{ forloop.index }}">
+              <img src="{{ image | image_url: width: 240 }}" alt="{{ image.alt | escape }}" loading="lazy" class="vetrax-thumb-image">
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="vetrax-product-info" id="vetrax-product-form">
+      <p class="vetrax-product-sku">{{ product.vendor }} · {{ product.type }}</p>
+      <h1 class="vetrax-product-title">{{ product.title }}</h1>
+      <div class="vetrax-product-price">{% render 'vetrax-price', product: product %}</div>
+      <div class="vetrax-product-availability">
+        {% if product.available %}
+          <span>Op voorraad — klaar voor verzending</span>
+        {% else %}
+          <span>Uitverkocht of tijdelijk niet beschikbaar</span>
+        {% endif %}
+      </div>
+      <div class="vetrax-trust-badges--compact">
+        {% render 'vetrax-trust-badges' %}
+      </div>
+      <form id="vetrax-product-form-native" class="vetrax-product-form" action="/cart/add" method="post">
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" id="vetrax-product-variant-id">
+        {% for option in product.options_with_values %}
+          <fieldset class="vetrax-option-group" aria-label="{{ option.name }}">
+            <legend>{{ option.name }}</legend>
+            <div class="vetrax-option-buttons">
+              {% for value in option.values %}
+                <button type="button" class="vetrax-option-button{% if value == product.selected_or_first_available_variant.options[forloop.index0] %} is-active{% endif %}" data-option-index="{{ forloop.index0 }}" data-option-value="{{ value }}">{{ value }}</button>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% endfor %}
+        <div class="vetrax-fit-indicator">
+          <span>Pasvorm</span>
+          <div class="vetrax-fit-scale">
+            <span>Small</span>
+            <span class="vetrax-fit-scale__marker">Valt normaal</span>
+            <span>Large</span>
+          </div>
+          <p>{{ section.settings.fit_text }}</p>
+        </div>
+        <button type="submit" class="vetrax-button vetrax-button--primary vetrax-add-to-cart">{{ section.settings.add_to_cart_label }}</button>
+        <p class="vetrax-product-small-copy">{{ section.settings.checkout_support }}</p>
+      </form>
+      <script type="application/json" id="vetrax-product-variants">{{ product.variants | json }}</script>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product main",
+  "settings": [
+    {
+      "type": "text",
+      "id": "fit_text",
+      "label": "Fit indicator tekst",
+      "default": "Valt normaal — kies je gebruikelijke maat voor een strakke sportieve fit."
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_label",
+      "label": "Add to cart knop label",
+      "default": "In winkelwagen"
+    },
+    {
+      "type": "text",
+      "id": "checkout_support",
+      "label": "Checkout ondersteunende tekst",
+      "default": "Veilige betaling met iDEAL, Klarna en PayPal."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product main"
+    }
+  ]
+}
+{% endschema %}

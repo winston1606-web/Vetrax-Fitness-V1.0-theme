@@ -1,0 +1,33 @@
+<section class="vetrax-section vetrax-product-brand-story" aria-label="Brand story">
+  <div class="vetrax-brand-story-card">
+    <span class="vetrax-eyebrow">Brand story</span>
+    <h2 class="vetrax-section-title">Conquer Every Limit</h2>
+    <p>{{ section.settings.story_text }}</p>
+    <p>{{ section.settings.story_support }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand story",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "story_text",
+      "label": "Story tekst",
+      "default": "Vetrax is voor mensen die resultaat willen en elke training serieus nemen. We ontwerpen gear die je helpt je doelen te bereiken zonder concessies."
+    },
+    {
+      "type": "textarea",
+      "id": "story_support",
+      "label": "Extra verhaal",
+      "default": "Kies vertrouwen, kwaliteit en moderne performance details. Dit is premium gear voor de sterkste versie van jezelf."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand story"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,95 @@
+<section class="vetrax-section vetrax-product-reviews" aria-label="Product reviews">
+  <div class="vetrax-section-header">
+    <span class="vetrax-eyebrow">Reviews</span>
+    <h2 class="vetrax-section-title">Wat gebruikers zeggen</h2>
+  </div>
+  <div class="vetrax-review-summary">
+    <span class="vetrax-review-score">{{ section.settings.review_label }}</span>
+    <span>{{ section.blocks.size }} reviews</span>
+  </div>
+  <div class="vetrax-review-grid">
+    {% for block in section.blocks %}
+      <article class="vetrax-review-card">
+        <div class="vetrax-review-card__rating">{% render 'vetrax-stars', rating: block.settings.rating %}</div>
+        <p class="vetrax-review-card__text">"{{ block.settings.text }}"</p>
+        <div class="vetrax-review-card__meta">
+          <span>{{ block.settings.name }}</span>
+          <span>{{ block.settings.product }}</span>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "review_label",
+      "label": "Review samenvatting",
+      "default": "5.0 gemiddelde rating"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Naam",
+          "default": "Noah"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review tekst",
+          "default": "Strakke pasvorm, perfecte stof en voelt direct betrouwbaar aan."
+        },
+        {
+          "type": "text",
+          "id": "product",
+          "label": "Product naam",
+          "default": "Training Tank"
+        },
+        {
+          "type": "number",
+          "id": "rating",
+          "label": "Rating",
+          "min": 0,
+          "max": 5,
+          "default": 5
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "name": "Femke",
+            "text": "Blij met de kwaliteit. Fijne ondersteuning en een knappe pasvorm tijdens zware reps.",
+            "product": "Compression Legging",
+            "rating": 5
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "Daan",
+            "text": "Top service en snelle levering. De stof voelt premium en de fit blijft strak.,",
+            "product": "Training Hoodie",
+            "rating": 5
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

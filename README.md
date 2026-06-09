@@ -1,1 +1,0 @@
-# Vetrax-Fitness-V1.0-theme

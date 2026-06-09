@@ -1,0 +1,51 @@
+<section class="vetrax-section vetrax-product-accordions" aria-label="Product details">
+  <div class="vetrax-accordion-grid">
+    <details class="vetrax-accordion" open>
+      <summary class="vetrax-accordion-summary">Beschrijving</summary>
+      <div class="vetrax-accordion-panel">{{ product.description | strip_html | escape }}</div>
+    </details>
+    <details class="vetrax-accordion">
+      <summary class="vetrax-accordion-summary">Maat & pasvorm</summary>
+      <div class="vetrax-accordion-panel">{{ section.settings.size_fit_text }}</div>
+    </details>
+    <details class="vetrax-accordion">
+      <summary class="vetrax-accordion-summary">Materiaal & onderhoud</summary>
+      <div class="vetrax-accordion-panel">{{ section.settings.material_text }}</div>
+    </details>
+    <details class="vetrax-accordion">
+      <summary class="vetrax-accordion-summary">Verzending & retouren</summary>
+      <div class="vetrax-accordion-panel">{{ section.settings.shipping_text }}</div>
+    </details>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product accordions",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "size_fit_text",
+      "label": "Maat & pasvorm tekst",
+      "default": "Valt normaal. Kies je standaard maat voor een atletische fit of één maat groter voor extra comfort."
+    },
+    {
+      "type": "textarea",
+      "id": "material_text",
+      "label": "Materiaal tekst",
+      "default": "Premium stretchmix met snelle vochtregulatie. Machinewas koud, liggend drogen voor langdurige kwaliteit."
+    },
+    {
+      "type": "textarea",
+      "id": "shipping_text",
+      "label": "Verzending & retouren tekst",
+      "default": "Snelle levering binnen Nederland. 30 dagen gratis retourneren. Neem contact op voor premium support."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product accordions"
+    }
+  ]
+}
+{% endschema %}

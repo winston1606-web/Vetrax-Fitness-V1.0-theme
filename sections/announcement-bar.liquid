@@ -1,0 +1,24 @@
+<section class="vetrax-section vetrax-announcement-bar" aria-label="Announcements">
+  <div class="vetrax-announcement-inner">
+    <p>{{ section.settings.announcement_text }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Aankondigingstekst",
+      "default": "Limited Drop Live — 30 dagen retourneren · Veilig betalen · Klarna beschikbaar"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar"
+    }
+  ]
+}
+{% endschema %}

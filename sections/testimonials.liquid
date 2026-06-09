@@ -1,0 +1,95 @@
+<section class="vetrax-section vetrax-testimonials" aria-label="Customer testimonials">
+  <div class="vetrax-section-header">
+    <span class="vetrax-eyebrow">Reviews</span>
+    <h2 class="vetrax-section-title">Real feedback from athletes who push harder</h2>
+  </div>
+  <div class="vetrax-testimonial-grid">
+    {% for block in section.blocks %}
+      <article class="vetrax-testimonial-card">
+        <div class="vetrax-testimonial-rating">
+          {% render 'vetrax-stars', rating: block.settings.rating %}
+        </div>
+        <p class="vetrax-testimonial-text">“{{ block.settings.text }}”</p>
+        <div class="vetrax-testimonial-detail">
+          <strong>{{ block.settings.name }}</strong>
+          <span>{{ block.settings.product }}</span>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Naam",
+          "default": "Mara"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review tekst",
+          "default": "De pasvorm is perfect, voelt stevig en blijft comfortabel tijdens zware trainingen."
+        },
+        {
+          "type": "text",
+          "id": "product",
+          "label": "Productnaam",
+          "default": "Performance Legging"
+        },
+        {
+          "type": "number",
+          "id": "rating",
+          "label": "Rating",
+          "min": 0,
+          "max": 5,
+          "default": 5
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "name": "Liam",
+            "text": "Komfortabel, fit en voelt direct premium. Mijn nieuwe go-to voor zware trainingsdagen.",
+            "product": "Training Tee",
+            "rating": 5
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "name": "Sara",
+            "text": "De stof is echt next-level, droogt snel en zit strak zonder te knellen.",
+            "product": "Zip Top",
+            "rating": 5
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "name": "Jasper",
+            "text": "Snel geleverd en de kwaliteit voelt net zo goed als de beste premium merken.",
+            "product": "Mesh Hoodie",
+            "rating": 5
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

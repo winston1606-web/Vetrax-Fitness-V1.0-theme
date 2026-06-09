@@ -1,0 +1,19 @@
+<div class="vetrax-sticky-cart" id="vetrax-sticky-add-to-cart" aria-hidden="true">
+  <div class="vetrax-sticky-cart__details">
+    <span class="vetrax-sticky-cart__label">Klaar om te bestellen</span>
+    <span class="vetrax-sticky-cart__price">{% render 'vetrax-price', product: product %}</span>
+  </div>
+  <button type="button" class="vetrax-button vetrax-button--primary vetrax-sticky-cart__button" data-sticky-add-to-cart="true">In winkelwagen</button>
+</div>
+
+{% schema %}
+{
+  "name": "Sticky add to cart",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Sticky add to cart"
+    }
+  ]
+}
+{% endschema %}

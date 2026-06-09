@@ -1,0 +1,28 @@
+<section class="vetrax-section vetrax-newsletter" aria-label="Newsletter signup">
+  <div class="vetrax-newsletter-card">
+    <div>
+      <span class="vetrax-eyebrow">Join the Movement</span>
+      <h2 class="vetrax-section-title">Get 10% off your first order</h2>
+      <p>Subscribe for early access to new drops, product launches and premium fitness tips.</p>
+    </div>
+    <form method="post" action="/contact#contact_form" accept-charset="UTF-8" class="vetrax-newsletter-form" aria-label="Newsletter signup">
+      <input type="hidden" name="form_type" value="customer">
+      <input type="hidden" name="utf8" value="✓">
+      <label class="vetrax-visually-hidden" for="vetrax-newsletter-email">Email</label>
+      <input id="vetrax-newsletter-email" type="email" name="contact[email]" placeholder="Voer je e-mailadres in" required>
+      <button type="submit" class="vetrax-button vetrax-button--primary">Aanmelden</button>
+    </form>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

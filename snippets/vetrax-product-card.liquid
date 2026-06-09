@@ -1,0 +1,27 @@
+<article class="vetrax-product-card">
+  <a href="{{ product.url }}" class="vetrax-product-card__link">
+    <div class="vetrax-product-card__media">
+      {% if product.compare_at_price > product.price %}
+        <span class="vetrax-badge vetrax-badge--sale">Sale</span>
+      {% endif %}
+      {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 800 | img_tag: product.featured_image.alt, loading: 'lazy', class: 'vetrax-product-card__image' }}
+      {% endif %}
+      {% if product.images.size > 1 %}
+        <div class="vetrax-product-card__hover-image">
+          {{ product.images[1] | image_url: width: 800 | img_tag: product.images[1].alt, loading: 'lazy', class: 'vetrax-product-card__image' }}
+        </div>
+      {% endif %}
+    </div>
+    <div class="vetrax-product-card__content">
+      <p class="vetrax-product-card__microcopy">Premium stretch fabric</p>
+      <h3 class="vetrax-product-card__title">{{ product.title }}</h3>
+      <div class="vetrax-product-card__pricing">{% render 'vetrax-price', product: product %}</div>
+      <div class="vetrax-product-card__rating">{% render 'vetrax-stars', rating: product.metafields.vetrax.rating | default: 5 %}</div>
+      {% render 'vetrax-swatch', product: product %}
+    </div>
+  </a>
+  <div class="vetrax-product-card__actions">
+    {% render 'vetrax-quick-add', product: product %}
+  </div>
+</article>

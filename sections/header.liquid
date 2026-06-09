@@ -1,0 +1,48 @@
+<section class="vetrax-header" aria-label="Site header" data-header>
+  <div class="vetrax-header__inner">
+    <div class="vetrax-header__brand">
+      <a href="/">{{ shop.name }}</a>
+    </div>
+    <nav class="vetrax-header__nav" aria-label="Primary navigation">
+      <ul class="vetrax-header__menu">
+        {% assign menu = linklists[section.settings.menu] %}
+        {% for link in menu.links %}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="vetrax-header__actions">
+      <a href="/cart" class="vetrax-button vetrax-button--tertiary">Winkelwagen</a>
+      <button type="button" class="vetrax-header__toggle" aria-expanded="false" aria-controls="vetrax-mobile-menu">Menu</button>
+    </div>
+  </div>
+  <div class="vetrax-header__mobile" id="vetrax-mobile-menu" aria-hidden="true">
+    <div class="vetrax-header__mobile-inner">
+      <button type="button" class="vetrax-header__close" aria-label="Sluit menu">×</button>
+      <ul class="vetrax-header__mobile-menu">
+        {% for link in menu.links %}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Hoofdmenu",
+      "default": "main-menu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}
